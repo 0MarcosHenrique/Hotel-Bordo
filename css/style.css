@@ -433,6 +433,12 @@ p { margin: 0 0 1em; }
   .book .btn { grid-column: 1 / -1; min-height: 56px; }
   .about-grid, .loc-grid, .res-grid { grid-template-columns: minmax(0, 1fr); }
   .about-pics { max-width: 620px; }
+  /* no celular o diagrama vem antes da lista, para o destaque ficar à vista */
+  .loc-grid { row-gap: 0; }
+  .loc-txt { display: contents; }
+  .loc-txt > * { grid-column: 1; }
+  .radar { order: 1; max-width: 560px; width: 100%; justify-self: center; margin: 8px 0 32px; }
+  .near, .loc .tiny, .loc-addr { order: 2; }
   .room-list { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .ex, .ex:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .ex:nth-child(even) .ex-pic { order: 0; }

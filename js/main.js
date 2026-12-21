@@ -48,7 +48,7 @@
   const near = [
     ['Avenida Paulista', 6, 'a pé', 35],
     ['Rua Oscar Freire', 8, 'a pé', 285],
-    ['MASP', 12, 'a pé', 10],
+    ['MASP', 12, 'a pé', 345],
     ['Parque Ibirapuera', 15, 'de carro', 160],
     ['Aeroporto de Congonhas', 25, 'de carro', 200],
     ['Aeroporto de Guarulhos', 50, 'de carro', 50]
