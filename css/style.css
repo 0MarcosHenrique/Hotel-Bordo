@@ -148,12 +148,29 @@ p { margin: 0 0 1em; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
 .about-txt h2 { margin-bottom: 32px; }
 .about-txt > p:not(.label) { max-width: 52ch; }
-.facts { display: flex; flex-wrap: wrap; gap: 20px 48px; margin: 44px 0 0; padding-top: 32px; border-top: 1px solid var(--creme-2); }
+.facts { display: flex; flex-wrap: wrap; gap: 20px 48px; margin: 44px 0 0; padding-top: 32px; position: relative; }
+.facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--creme-2); transform-origin: left; transition: transform 1.4s var(--ease); }
+.facts dt { font-variant-numeric: tabular-nums; }
+.facts > div { transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .facts:not(.in)::before { transform: scaleX(0); }
+.js .facts:not(.in) > div { opacity: 0; transform: translateY(14px); }
+.facts > div:nth-child(2) { transition-delay: .12s; }
+.facts > div:nth-child(3) { transition-delay: .24s; }
 .facts dt { font-family: var(--serif); font-size: clamp(36px, 3.4vw, 48px); line-height: 1; color: var(--bordo); }
 .facts dd { margin: 8px 0 0; font-size: 14px; color: var(--suave); max-width: 14ch; }
 .about-pics { position: relative; margin: 0; padding: 0 0 18% 0; }
 .pic-a { width: 88%; aspect-ratio: 4 / 5; object-fit: cover; margin-left: auto; }
 .pic-b { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 1; object-fit: cover; border: 10px solid var(--branco); }
+/* Animações da seção "O hotel" */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .22em; margin-bottom: -.22em; }
+.split .w > span { display: inline-block; transition: transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.js .split:not(.in) .w > span { transform: translateY(110%); }
+.pic-a { clip-path: inset(0); transition: clip-path 1.5s var(--ease), transform 1.8s var(--ease); }
+.js .about-pics:not(.in) .pic-a { clip-path: inset(0 0 0 100%); transform: scale(1.12); }
+.pic-b { transition: opacity 1.1s .7s var(--ease), transform 1.1s .7s var(--ease); }
+.js .about-pics:not(.in) .pic-b { opacity: 0; transform: translateY(60px); }
+.about-pics figcaption { transition: opacity 1s 1.2s var(--ease); }
+.js .about-pics:not(.in) figcaption { opacity: 0; }
 .about-pics figcaption { position: absolute; right: 0; bottom: 2%; width: 40%; font-family: var(--serif); font-style: normal; font-size: 16px; color: var(--suave); line-height: 1.4; }
 
 /* Cabeçalho de seção */
@@ -330,7 +347,8 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; transition-delay: 0s !important; }
-  .js .rv, .hero-in > * { opacity: 1 !important; transform: none !important; }
+  .js .rv, .hero-in > *, .js .split .w > span, .js .facts > div, .js .about-pics img, .js .about-pics figcaption { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .js .facts::before { transform: none !important; }
   .book { opacity: 1 !important; }
   .hero-img img { transform: none; }
 }

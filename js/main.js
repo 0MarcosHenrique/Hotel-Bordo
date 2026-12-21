@@ -99,11 +99,20 @@
   const hero = $('#inicio');
   let ticking = false;
   const locPic = $('.loc-photo img');
+  const pics = $('.about-pics'), picA = $('.pic-a'), picB = $('.pic-b');
   const onScroll = () => {
     const y = window.scrollY;
     const pastHero = y > hero.offsetHeight - top.offsetHeight;
     top.classList.toggle('solid', pastHero);
     if (!pastHero) links.forEach(a => a.classList.remove('on'));
+    if (pics && !reduce && innerWidth > 640) {
+      const r = pics.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) {
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        picA.style.translate = `0 ${(p * 40).toFixed(1)}px`;
+        picB.style.translate = `0 ${(p * -50).toFixed(1)}px`;
+      }
+    }
     if (locPic && !reduce) {
       const r = locPic.parentElement.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {
@@ -135,11 +144,51 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['hotel', 'quartos', 'experiencias', 'localizacao', 'reserva'].forEach(id => spy.observe(document.getElementById(id)));
 
+  /* Título da seção "O hotel": palavras sobem de trás de uma máscara, linha por linha */
+  document.querySelectorAll('.split').forEach(h => {
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = h.textContent.trim().split(/\s+/)
+      .map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+  });
+  const stagger = h => {
+    const ws = [...h.querySelectorAll('.w')];
+    const tops = [...new Set(ws.map(w => w.offsetTop))];
+    ws.forEach(w => {
+      const line = tops.indexOf(w.offsetTop);
+      const pos = ws.filter(x => x.offsetTop === w.offsetTop).indexOf(w);
+      w.firstChild.style.setProperty('--d', (line * 0.14 + pos * 0.03).toFixed(2) + 's');
+    });
+  };
+
+  /* Números que contam até o valor */
+  const count = dl => dl.querySelectorAll('dt[data-to]').forEach((dt, i) => {
+    const to = +dt.dataset.to, from = +(dt.dataset.from || 0), suf = dt.dataset.suffix || '';
+    if (reduce) return;
+    dt.style.minWidth = dt.offsetWidth + 'px';
+    const dur = 1600, t0 = performance.now() + i * 120;
+    const tick = now => {
+      const p = Math.min(Math.max((now - t0) / dur, 0), 1);
+      const e = 1 - (1 - p) ** 3;
+      dt.textContent = Math.round(from + (to - from) * e) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    dt.textContent = from + suf;
+    requestAnimationFrame(tick);
+    setTimeout(() => { dt.textContent = to + suf; }, dur + i * 120 + 300);
+  });
+
   /* Revelação suave ao rolar */
   const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealer.unobserve(en.target); } });
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      if (el.classList.contains('split')) stagger(el);
+      if (el.classList.contains('facts')) count(el);
+      el.classList.add('in');
+      revealer.unobserve(el);
+    });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-  document.querySelectorAll('.rv, .near').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
+  document.querySelectorAll('.rv, .near, .split, .facts, .about-pics').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
 
   /* Datas: hoje como mínimo, saída sempre depois da chegada */
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
