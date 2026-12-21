@@ -44,13 +44,14 @@
     ['bell', 'Concierge', 'Reservas, ingressos e roteiros pela cidade']
   ];
 
+  /* [nome, minutos, como, direção aproximada em graus (0 = norte)] */
   const near = [
-    ['Avenida Paulista', 6, 'a pé'],
-    ['Rua Oscar Freire', 8, 'a pé'],
-    ['MASP', 12, 'a pé'],
-    ['Parque Ibirapuera', 15, 'de carro'],
-    ['Aeroporto de Congonhas', 25, 'de carro'],
-    ['Aeroporto de Guarulhos', 50, 'de carro']
+    ['Avenida Paulista', 6, 'a pé', 35],
+    ['Rua Oscar Freire', 8, 'a pé', 285],
+    ['MASP', 12, 'a pé', 10],
+    ['Parque Ibirapuera', 15, 'de carro', 160],
+    ['Aeroporto de Congonhas', 25, 'de carro', 200],
+    ['Aeroporto de Guarulhos', 50, 'de carro', 50]
   ];
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -90,12 +91,62 @@
   $('#amen-list').innerHTML = amen.map(([k, t, s], i) => `
     <li class="rv" style="--d:${i * 0.06}s"><span class="amen-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k].replace(/<(path|circle) /g, '<$1 pathLength="1" ')}</svg></span><strong>${t}</strong><small>${s}</small></li>`).join('');
 
-  const max = Math.max(...near.map(n => n[1]));
-  $('#near').innerHTML = near.map(([p, m, how]) => `
-    <li class="${how === 'a pé' ? 'walk' : 'car'}">
-      <span>${p}</span><span class="t">${m} min ${how}</span>
-      <span class="bar" aria-hidden="true"><i style="--w:${Math.round(m / max * 100)}%"></i></span>
-    </li>`).join('');
+  /* Localização: lista de lugares e diagrama de distâncias em tempo */
+  $('#near').innerHTML = near.map(([p, m, how], i) => `
+    <li><button type="button" class="nb" data-i="${i}"><span>${p}</span><span class="t">${m} min ${how}</span></button></li>`).join('');
+
+  const rad = m => 40 + 250 * Math.sqrt(m / 50);
+  const pos = (m, deg) => { const a = deg * Math.PI / 180, r = rad(m); return [r * Math.sin(a), -r * Math.cos(a)]; };
+  const rings = [5, 15, 30, 50];
+  const svg = $('#radar-svg');
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#f2e9da" stop-opacity=".16"/><stop offset="1" stop-color="#f2e9da" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sweepg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2e9da" stop-opacity="0"/><stop offset="1" stop-color="#f2e9da" stop-opacity=".14"/></linearGradient>
+    </defs>
+    <circle r="300" fill="url(#glow)"/>
+    <line class="axis" x1="-310" y1="0" x2="310" y2="0"/><line class="axis" x1="0" y1="-310" x2="0" y2="310"/>
+    <text class="north" x="0" y="-312">N</text>
+    <g class="sweep"><path d="M0 0 L0 -${rad(50)} A${rad(50)} ${rad(50)} 0 0 1 ${(rad(50) * Math.sin(Math.PI / 4)).toFixed(1)} ${(-rad(50) * Math.cos(Math.PI / 4)).toFixed(1)} Z" fill="url(#sweepg)"/></g>
+    ${rings.map((m, i) => `<circle class="ring${i % 2 ? ' dash' : ''}" r="${rad(m).toFixed(1)}" style="--d:${(i * 0.12).toFixed(2)}s"/>
+      <text class="rlab" x="${(-rad(m) * 0.94 + 6).toFixed(1)}" y="${(rad(m) * 0.34 + 18).toFixed(1)}">${m} min</text>`).join('')}
+    ${near.map(([p, m, how, deg], i) => { const [x, y] = pos(m, deg); return `<line class="ray" data-i="${i}" pathLength="1" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('')}
+    <circle class="pulse" r="9"/>
+    <circle class="hotel" r="9"/>
+    <text class="hlab" x="0" y="34">Hotel Bordo</text>
+    ${near.map(([p, m, how, deg], i) => {
+      const [x, y] = pos(m, deg), right = x > 150 ? false : x < -150 ? true : x >= 0;
+      return `<g class="pt ${how === 'a pé' ? 'walk' : 'car'}" data-i="${i}" style="--d:${(0.5 + i * 0.1).toFixed(2)}s">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/>
+        <text x="${(x + (right ? 14 : -14)).toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${p}</text>
+      </g>`;
+    }).join('')}
+    <g class="legend" style="--d:1.2s" transform="translate(-320 300)">
+      <circle cx="6" cy="0" r="6" fill="#f2e9da"/><text x="20" y="5">a pé</text>
+      <circle cx="86" cy="0" r="6" fill="#7b1e2e"/><text x="100" y="5">de carro</text>
+    </g>`;
+
+  const radar = $('#radar');
+  let pinned = -1;
+  const setOn = i => {
+    radar.classList.toggle('has-on', i > -1);
+    document.querySelectorAll('.radar .pt, .radar .ray, .nb').forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+  };
+  document.querySelectorAll('.nb, .radar .pt').forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener('pointerenter', () => setOn(i));
+    el.addEventListener('pointerleave', () => setOn(pinned));
+    el.addEventListener('focus', () => setOn(i));
+    el.addEventListener('blur', () => setOn(pinned));
+    el.addEventListener('click', () => { pinned = pinned === i ? -1 : i; setOn(pinned); });
+  });
+
+  /* Relógio de São Paulo */
+  const spTime = $('#sp-time');
+  const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  const tickClock = () => { spTime.textContent = fmt.format(new Date()); };
+  tickClock();
+  setInterval(tickClock, 15000);
 
   /* Cortinas dos quartos: abrem com o mouse; o clique deixa aberta até clicar de novo */
   document.querySelectorAll('.curtain').forEach(c => {
@@ -213,7 +264,7 @@
       revealer.unobserve(el);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-  document.querySelectorAll('.rv, .near, .split, .facts, .about-pics, .ex-pic').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
+  document.querySelectorAll('.rv, .split, .facts, .about-pics, .ex-pic, .radar').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
 
   /* Datas: hoje como mínimo, saída sempre depois da chegada */
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

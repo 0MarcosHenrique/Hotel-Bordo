@@ -124,13 +124,15 @@
       <p class="label rv">Localização</p>
       <h2 class="rv">Nos Jardins, entre a Paulista e a Oscar Freire.</h2>
       <p class="rv">Uma rua arborizada e tranquila, a poucos minutos a pé dos museus, livrarias e restaurantes que fazem de São Paulo o que ela é. Quando a cidade chamar, o concierge cuida do resto.</p>
+      <p class="loc-now rv"><span>Agora em São Paulo</span><strong id="sp-time">--:--</strong></p>
+      <ol class="near rv" id="near"></ol>
+      <p class="tiny rv">Tempos aproximados, sem trânsito. Passe o mouse ou toque num lugar para vê-lo no diagrama.</p>
       <p class="loc-addr rv">Jardins, São Paulo — SP<br><span>Endereço completo enviado na confirmação da reserva.</span></p>
     </div>
-    <div class="loc-near rv">
-      <h3>Por perto</h3>
-      <ol class="near" id="near"></ol>
-      <p class="tiny">Tempos aproximados, sem trânsito.</p>
-    </div>
+    <figure class="radar" id="radar">
+      <svg id="radar-svg" viewBox="-330 -330 660 660" role="img" aria-labelledby="radar-cap"></svg>
+      <figcaption id="radar-cap">Cada anel marca o tempo a partir do hotel. As direções são aproximadas; não é um mapa em escala.</figcaption>
+    </figure>
   </div>
   <div class="loc-photo" aria-hidden="true"><img src="img/sao-paulo-panorama.jpg" alt="" loading="lazy"></div>
 </section>
