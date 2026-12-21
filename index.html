@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Bordo</title>
+<meta name="claude:search" content="Site institucional do Hotel Bordo, um hotel boutique nos Jardins, em São Paulo. O visitante conhece o hotel, os quartos, o restaurante, o bar e o spa, vê a localização perto da Avenida Paulista e envia um pedido de reserva por formulário. Visual elegante em vinho, bordô, creme e preto, com fotos grandes e tipografia serifada clássica.">
+<meta name="description" content="Hotel Bordo — hotel boutique nos Jardins, a poucos passos da Avenida Paulista, em São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <!-- LOGO: quando o arquivo chegar, troque o <span class="logo-txt"> por
+         <img src="img/logo.svg" alt="Hotel Bordo" class="logo-img"> -->
+    <a href="#inicio" class="logo" aria-label="Hotel Bordo, voltar ao início">
+      <span class="logo-txt">Hotel Bordo</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#hotel">O hotel</a>
+      <a href="#quartos">Quartos</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#reserva">Contato</a>
+    </nav>
+    <a href="#reserva" class="btn btn-line top-cta">Reservar</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-img" aria-hidden="true"><img src="img/hero.jpg" alt=""></div>
+  <div class="hero-in">
+    <p class="hero-kicker">Jardins, São Paulo</p>
+    <h1>Um endereço discreto no coração de São Paulo.</h1>
+    <p class="hero-sub">Quartos amplos, um bar de esquina e o silêncio que a cidade raramente oferece. A poucos passos da Avenida Paulista.</p>
+  </div>
+
+  <form class="book" id="book" aria-label="Consultar disponibilidade">
+    <label class="book-f">
+      <span>Chegada</span>
+      <input type="date" id="b-in" name="checkin" required>
+    </label>
+    <label class="book-f">
+      <span>Saída</span>
+      <input type="date" id="b-out" name="checkout" required>
+    </label>
+    <label class="book-f">
+      <span>Hóspedes</span>
+      <select id="b-guests" name="guests">
+        <option value="1">1 adulto</option>
+        <option value="2" selected>2 adultos</option>
+        <option value="3">3 adultos</option>
+        <option value="4">4 adultos</option>
+      </select>
+    </label>
+    <button class="btn btn-solid" type="submit">Ver disponibilidade</button>
+  </form>
+</section>
+
+<section class="about band" id="hotel">
+  <div class="wrap about-grid">
+    <div class="about-txt">
+      <p class="label rv">O hotel</p>
+      <h2 class="rv">Hospitalidade à moda antiga, numa das esquinas mais vivas da cidade.</h2>
+      <p class="rv">O Hotel Bordo ocupa um edifício dos anos 1950 restaurado com cuidado: piso de taco original, janelas altas e uma escada de mármore que ninguém teve coragem de trocar. Lá fora, os Jardins seguem no seu ritmo. Aqui dentro, o tempo anda mais devagar.</p>
+      <p class="rv">Recebemos poucos hóspedes de cada vez, e é assim que preferimos. Isso nos permite lembrar como você gosta do café, qual travesseiro escolheu da última vez e que mesa prefere no bar.</p>
+      <dl class="facts rv">
+        <div><dt>42</dt><dd>quartos e suítes</dd></div>
+        <div><dt>1954</dt><dd>ano do edifício</dd></div>
+        <div><dt>24h</dt><dd>concierge e serviço de quarto</dd></div>
+      </dl>
+    </div>
+    <figure class="about-pics">
+      <img class="pic-a rv" src="img/sao-paulo.jpg" alt="Vista aérea da região da Avenida Paulista, em São Paulo" loading="lazy">
+      <img class="pic-b rv" src="img/bar-detalhe.jpg" alt="Drink sendo servido no balcão do bar" loading="lazy">
+      <figcaption class="rv">A Paulista vista do alto, a dez minutos a pé.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="rooms band" id="quartos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label rv">Quartos e suítes</p>
+        <h2 class="rv">Três maneiras de ficar.</h2>
+      </div>
+      <p class="sec-note rv">Todos com enxoval de algodão egípcio, colchão sob medida, isolamento acústico e minibar com curadoria de pequenos produtores paulistas.</p>
+    </div>
+    <div class="room-list" id="room-list"></div>
+  </div>
+</section>
+
+<section class="exp band" id="experiencias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label rv">Experiências</p>
+        <h2 class="rv">O hotel não termina na porta do quarto.</h2>
+      </div>
+    </div>
+    <div class="exp-list" id="exp-list"></div>
+
+    <div class="amen">
+      <h3 class="rv">Incluído na sua estadia</h3>
+      <ul class="amen-list" id="amen-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="loc band" id="localizacao">
+  <div class="wrap loc-grid">
+    <div class="loc-txt">
+      <p class="label rv">Localização</p>
+      <h2 class="rv">Nos Jardins, entre a Paulista e a Oscar Freire.</h2>
+      <p class="rv">Uma rua arborizada e tranquila, a poucos minutos a pé dos museus, livrarias e restaurantes que fazem de São Paulo o que ela é. Quando a cidade chamar, o concierge cuida do resto.</p>
+      <p class="loc-addr rv">Jardins, São Paulo — SP<br><span>Endereço completo enviado na confirmação da reserva.</span></p>
+    </div>
+    <div class="loc-near rv">
+      <h3>Por perto</h3>
+      <ol class="near" id="near"></ol>
+      <p class="tiny">Tempos aproximados, sem trânsito.</p>
+    </div>
+  </div>
+  <div class="loc-photo" aria-hidden="true"><img src="img/sao-paulo-panorama.jpg" alt="" loading="lazy"></div>
+</section>
+
+<section class="res band" id="reserva">
+  <div class="wrap res-grid">
+    <div class="res-txt">
+      <p class="label rv">Reservas e contato</p>
+      <h2 class="rv">Conte-nos quando vem. Nós cuidamos do resto.</h2>
+      <p class="rv">Respondemos todos os pedidos em até duas horas, das 8h às 22h. Para estadias longas, eventos ou grupos, escreva diretamente para a nossa equipe.</p>
+      <ul class="contact rv">
+        <li><span>Telefone</span><a href="tel:+551155550100">+55 11 5555-0100</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/5511955550100">+55 11 95555-0100</a></li>
+        <li><span>E-mail</span><a href="mailto:reservas@hotelbordo.com.br">reservas@hotelbordo.com.br</a></li>
+      </ul>
+    </div>
+
+    <form class="res-form rv" id="res-form" novalidate>
+      <div class="row2">
+        <div class="fld"><label for="f-name">Nome completo</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="fld"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="f-phone">Telefone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="fld"><label for="f-room">Acomodação</label>
+          <select id="f-room" name="room">
+            <option value="">Sem preferência</option>
+            <option>Quarto Clássico</option>
+            <option>Quarto Superior</option>
+            <option>Suíte Jardim</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="fld"><label for="f-in">Chegada</label><input id="f-in" name="checkin" type="date" required></div>
+        <div class="fld"><label for="f-out">Saída</label><input id="f-out" name="checkout" type="date" required></div>
+        <div class="fld"><label for="f-guests">Hóspedes</label>
+          <select id="f-guests" name="guests">
+            <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+      </div>
+      <div class="fld"><label for="f-msg">Algum pedido especial? <em>(opcional)</em></label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
+      <p class="form-sum" id="form-sum" aria-live="polite"></p>
+      <button class="btn btn-solid" type="submit">Enviar pedido de reserva</button>
+      <div class="form-ok" id="form-ok" role="status" hidden>
+        <h3>Pedido recebido.</h3>
+        <p>Obrigado, <span id="ok-name"></span>. Nossa equipe responde em até duas horas com a confirmação e as opções de pagamento.</p>
+        <button type="button" class="btn btn-line" id="form-new">Fazer outro pedido</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#inicio" class="logo logo-foot"><span class="logo-txt">Hotel Bordo</span></a>
+      <p>Jardins, São Paulo — SP</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#hotel">O hotel</a>
+      <a href="#quartos">Quartos</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#reserva">Contato</a>
+    </nav>
+    <div>
+      <a href="https://instagram.com/">Instagram</a>
+      <a href="mailto:reservas@hotelbordo.com.br">reservas@hotelbordo.com.br</a>
+      <span>+55 11 5555-0100</span>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 Hotel Bordo</span>
+    <span>Conteúdo de exemplo: textos, números, contatos e fotos serão trocados pelo material do hotel.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
