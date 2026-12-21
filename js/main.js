@@ -8,11 +8,11 @@
   const arrow = '<svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 
   const rooms = [
-    { name: 'Quarto Clássico', img: 'img/quarto-classico.jpg', alt: 'Quarto com cama de casal, cabeceira estofada e janela ampla', size: '24 m²', bed: 'Cama queen', view: 'Vista para a rua', price: '890',
+    { name: 'Quarto Clássico', art: 'do', img: 'img/quarto-classico.jpg', alt: 'Quarto com cama de casal, cabeceira estofada e janela ampla', size: '24 m²', bed: 'Cama queen', view: 'Vista para a rua', price: '890',
       desc: 'Compacto e silencioso, com janelas antirruído voltadas para as árvores da rua. Ideal para quem vem a trabalho.' },
-    { name: 'Quarto Superior', img: 'img/quarto-superior.jpg', alt: 'Quarto com cama king, abajures e cortinas em tons neutros', size: '32 m²', bed: 'Cama king', view: 'Varanda francesa', price: '1.180',
+    { name: 'Quarto Superior', art: 'do', img: 'img/quarto-superior.jpg', alt: 'Quarto com cama king, abajures e cortinas em tons neutros', size: '32 m²', bed: 'Cama king', view: 'Varanda francesa', price: '1.180',
       desc: 'Mais espaço, mesa de trabalho em madeira maciça e banheiro com ducha de chuva e amenidades autorais.' },
-    { name: 'Suíte Jardim', img: 'img/suite-jardim.jpg', alt: 'Suíte com cama king, madeira escura e portas abertas para o jardim', size: '48 m²', bed: 'Cama king', view: 'Jardim interno', price: '1.790', tag: 'Suíte',
+    { name: 'Suíte Jardim', art: 'da', img: 'img/suite-jardim.jpg', alt: 'Suíte com cama king, madeira escura e portas abertas para o jardim', size: '48 m²', bed: 'Cama king', view: 'Jardim interno', price: '1.790', tag: 'Suíte',
       desc: 'Sala de estar separada, banheira e portas que se abrem para o jardim interno do edifício. O lugar mais quieto do hotel.' }
   ];
 
@@ -60,7 +60,7 @@
     <article class="room rv" style="--d:${i * 0.12}s">
       <div class="room-pic">
         <img src="${r.img}" alt="${r.alt}" loading="lazy">
-        <button class="curtain" type="button" aria-pressed="false" aria-label="Abrir a cortina do ${r.name}">
+        <button class="curtain" type="button" aria-pressed="false" data-name="${r.art} ${r.name}" aria-label="Abrir a cortina ${r.art} ${r.name}">
           <span class="cl" aria-hidden="true"></span><span class="cr" aria-hidden="true"></span>
           <span class="c-hint" aria-hidden="true">Ver o quarto</span>
         </button>
@@ -79,7 +79,7 @@
 
   $('#exp-list').innerHTML = exps.map(e => `
     <article class="ex">
-      <div class="ex-pic rv"><img src="${e.img}" alt="${e.alt}" loading="lazy"></div>
+      <div class="ex-pic"><img src="${e.img}" alt="${e.alt}" loading="lazy"></div>
       <div class="ex-txt">
         <p class="ex-when rv">${e.when}</p>
         <h3 class="rv">${e.title}</h3>
@@ -88,7 +88,7 @@
     </article>`).join('');
 
   $('#amen-list').innerHTML = amen.map(([k, t, s], i) => `
-    <li class="rv" style="--d:${i * 0.06}s"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg><span>${t}<small>${s}</small></span></li>`).join('');
+    <li class="rv" style="--d:${i * 0.06}s"><span class="amen-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k].replace(/<(path|circle) /g, '<$1 pathLength="1" ')}</svg></span><strong>${t}</strong><small>${s}</small></li>`).join('');
 
   const max = Math.max(...near.map(n => n[1]));
   $('#near').innerHTML = near.map(([p, m, how]) => `
@@ -99,12 +99,12 @@
 
   /* Cortinas dos quartos: abrem com o mouse; o clique deixa aberta até clicar de novo */
   document.querySelectorAll('.curtain').forEach(c => {
-    const name = c.getAttribute('aria-label').replace('Abrir a cortina do ', '');
+    const name = c.dataset.name;
     c.addEventListener('click', () => {
       const open = !c.classList.contains('open');
       c.classList.toggle('open', open);
       c.setAttribute('aria-pressed', open);
-      c.setAttribute('aria-label', (open ? 'Fechar a cortina do ' : 'Abrir a cortina do ') + name);
+      c.setAttribute('aria-label', (open ? 'Fechar a cortina ' : 'Abrir a cortina ') + name);
       if (!open) c.classList.add('hold');
     });
     c.addEventListener('mouseleave', () => c.classList.remove('hold'));
@@ -117,6 +117,7 @@
   let ticking = false;
   const locPic = $('.loc-photo img');
   const pics = $('.about-pics'), picA = $('.pic-a'), picB = $('.pic-b');
+  const exImgs = [...document.querySelectorAll('.ex-pic img')];
   const onScroll = () => {
     const y = window.scrollY;
     const pastHero = y > hero.offsetHeight - top.offsetHeight;
@@ -130,6 +131,13 @@
         picB.style.translate = `0 ${(p * -50).toFixed(1)}px`;
       }
     }
+    /* Parallax das fotos de Experiências dentro da moldura */
+    if (!reduce) exImgs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
+      img.style.translate = `0 ${(p * 6).toFixed(2)}%`;
+    });
     if (locPic && !reduce) {
       const r = locPic.parentElement.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {
@@ -205,7 +213,7 @@
       revealer.unobserve(el);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-  document.querySelectorAll('.rv, .near, .split, .facts, .about-pics').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
+  document.querySelectorAll('.rv, .near, .split, .facts, .about-pics, .ex-pic').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
 
   /* Datas: hoje como mínimo, saída sempre depois da chegada */
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
