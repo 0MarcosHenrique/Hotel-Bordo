@@ -93,17 +93,17 @@
       <span class="bar" aria-hidden="true"><i style="--w:${Math.round(m / max * 100)}%"></i></span>
     </li>`).join('');
 
-  /* Cabeçalho: fica sólido ao rolar e se recolhe ao descer */
+  /* Cabeçalho: ganha fundo bordô ao sair do hero */
   const top = $('#top');
+  const links = [...document.querySelectorAll('#nav a')];
   const hero = $('#inicio');
-  let lastY = 0, ticking = false;
+  let ticking = false;
   const locPic = $('.loc-photo img');
   const onScroll = () => {
     const y = window.scrollY;
-    top.classList.toggle('solid', y > 40);
-    top.classList.toggle('hide', y > hero.offsetHeight && y > lastY + 4 && !doc.classList.contains('menu-open'));
-    if (y < lastY - 4 || y <= hero.offsetHeight) top.classList.remove('hide');
-    lastY = y;
+    const pastHero = y > hero.offsetHeight - top.offsetHeight;
+    top.classList.toggle('solid', pastHero);
+    if (!pastHero) links.forEach(a => a.classList.remove('on'));
     if (locPic && !reduce) {
       const r = locPic.parentElement.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {
@@ -128,10 +128,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   /* Link ativo no menu */
-  const links = [...document.querySelectorAll('#nav a')];
   const spy = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+      if (en.isIntersecting && top.classList.contains('solid')) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['hotel', 'quartos', 'experiencias', 'localizacao', 'reserva'].forEach(id => spy.observe(document.getElementById(id)));
