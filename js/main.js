@@ -60,6 +60,10 @@
     <article class="room rv" style="--d:${i * 0.12}s">
       <div class="room-pic">
         <img src="${r.img}" alt="${r.alt}" loading="lazy">
+        <button class="curtain" type="button" aria-pressed="false" aria-label="Abrir a cortina do ${r.name}">
+          <span class="cl" aria-hidden="true"></span><span class="cr" aria-hidden="true"></span>
+          <span class="c-hint" aria-hidden="true">Ver o quarto</span>
+        </button>
         ${r.tag ? `<span class="room-tag">${r.tag}</span>` : ''}
       </div>
       <div class="room-body">
@@ -92,6 +96,19 @@
       <span>${p}</span><span class="t">${m} min ${how}</span>
       <span class="bar" aria-hidden="true"><i style="--w:${Math.round(m / max * 100)}%"></i></span>
     </li>`).join('');
+
+  /* Cortinas dos quartos: abrem com o mouse; o clique deixa aberta até clicar de novo */
+  document.querySelectorAll('.curtain').forEach(c => {
+    const name = c.getAttribute('aria-label').replace('Abrir a cortina do ', '');
+    c.addEventListener('click', () => {
+      const open = !c.classList.contains('open');
+      c.classList.toggle('open', open);
+      c.setAttribute('aria-pressed', open);
+      c.setAttribute('aria-label', (open ? 'Fechar a cortina do ' : 'Abrir a cortina do ') + name);
+      if (!open) c.classList.add('hold');
+    });
+    c.addEventListener('mouseleave', () => c.classList.remove('hold'));
+  });
 
   /* Cabeçalho: ganha fundo bordô ao sair do hero */
   const top = $('#top');
