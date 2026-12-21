@@ -298,7 +298,10 @@
     if (a) $('#f-room').value = a.dataset.room;
   });
 
-  /* Formulário de reserva (somente front-end por enquanto) */
+  /* Formulário de reserva: monta o pedido e abre o e-mail do visitante */
+  const HOTEL_MAIL = 'reservas@hotelbordo.com.br';
+  const br = v => v ? v.split('-').reverse().join('/') : '';
+  const pick = s => { const el = $(s); return el.options ? el.options[el.selectedIndex].text : el.value.trim(); };
   const form = $('#res-form');
   const ok = $('#form-ok');
   const checks = [
@@ -326,10 +329,24 @@
     });
     $('#form-sum').textContent = first ? 'Faltam alguns dados para enviarmos seu pedido.' : '';
     if (first) { first.focus(); return; }
+    const linhas = [
+      'Olá, gostaria de pedir uma reserva.',
+      '',
+      `Nome: ${pick('#f-name')}`,
+      `E-mail: ${pick('#f-email')}`,
+      pick('#f-phone') ? `Telefone: ${pick('#f-phone')}` : null,
+      `Acomodação: ${pick('#f-room')}`,
+      `Chegada: ${br($('#f-in').value)}`,
+      `Saída: ${br($('#f-out').value)}`,
+      `Hóspedes: ${pick('#f-guests')}`,
+      pick('#f-msg') ? `\nPedido especial: ${pick('#f-msg')}` : null
+    ].filter(l => l !== null);
+    const href = `mailto:${HOTEL_MAIL}?subject=${encodeURIComponent(`Pedido de reserva: ${br($('#f-in').value)} a ${br($('#f-out').value)}`)}&body=${encodeURIComponent(linhas.join('\n'))}`;
+    $('#ok-mail').href = href;
     $('#ok-name').textContent = $('#f-name').value.trim().split(' ')[0];
     ok.hidden = false;
-    form.reset();
     $('#form-new').focus();
+    window.location.href = href;
   });
   form.addEventListener('input', e => { if (e.target.closest('.fld.err')) mark(e.target, ''); });
   $('#form-new').addEventListener('click', () => { ok.hidden = true; $('#f-name').focus(); });

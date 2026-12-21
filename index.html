@@ -36,7 +36,12 @@
 
 <section class="hero" id="inicio">
   <div class="hero-img" aria-hidden="true"><img src="img/hero.jpg" alt=""></div>
+  <div class="hero-curtain" aria-hidden="true"><span class="hc-l"></span><span class="hc-r"></span></div>
   <div class="hero-in">
+    <div class="hero-seal" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="seal-c" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#seal-c" textLength="502" lengthAdjust="spacing">HOTEL BORDO · EDIFÍCIO DE 1954 · JARDINS · SÃO PAULO ·</textPath></text></svg>
+      <span>HB</span>
+    </div>
     <p class="hero-kicker">Jardins, São Paulo</p>
     <h1>Um endereço discreto no coração de São Paulo.</h1>
     <p class="hero-sub">Quartos amplos, um bar de esquina e o silêncio que a cidade raramente oferece. A poucos passos da Avenida Paulista.</p>
@@ -176,11 +181,13 @@
       </div>
       <div class="fld"><label for="f-msg">Algum pedido especial? <em>(opcional)</em></label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
       <p class="form-sum" id="form-sum" aria-live="polite"></p>
-      <button class="btn btn-solid" type="submit">Enviar pedido de reserva</button>
+      <button class="btn btn-solid" type="submit">Enviar pedido por e-mail</button>
+      <p class="form-note">O pedido abre no seu aplicativo de e-mail, já preenchido. É só enviar.</p>
       <div class="form-ok" id="form-ok" role="status" hidden>
-        <h3>Pedido recebido.</h3>
-        <p>Obrigado, <span id="ok-name"></span>. Nossa equipe responde em até duas horas com a confirmação e as opções de pagamento.</p>
-        <button type="button" class="btn btn-line" id="form-new">Fazer outro pedido</button>
+        <h3>Falta só enviar.</h3>
+        <p>Obrigado, <span id="ok-name"></span>. Abrimos o seu e-mail com o pedido pronto para <strong>reservas@hotelbordo.com.br</strong>. Depois de enviar, nossa equipe responde com a confirmação e as opções de pagamento.</p>
+        <p class="form-ok-alt">O e-mail não abriu? <a id="ok-mail" href="mailto:reservas@hotelbordo.com.br">Tente de novo por aqui</a>.</p>
+        <button type="button" class="btn btn-line" id="form-new">Voltar ao formulário</button>
       </div>
     </form>
   </div>
