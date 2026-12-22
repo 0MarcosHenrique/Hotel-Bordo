@@ -295,7 +295,7 @@
   /* Botão "Reservar" de cada quarto já escolhe a acomodação */
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-room]');
-    if (a) $('#f-room').value = a.dataset.room;
+    if (a) { $('#f-room').value = a.dataset.room; $('#f-room').dispatchEvent(new Event('change')); }
   });
 
   /* Formulário de reserva: monta o pedido e abre o e-mail do visitante */
@@ -303,6 +303,25 @@
   const br = v => v ? v.split('-').reverse().join('/') : '';
   const pick = s => { const el = $(s); return el.options ? el.options[el.selectedIndex].text : el.value.trim(); };
   const form = $('#res-form');
+  /* Resumo ao vivo: noites, hóspedes e acomodação */
+  const sumBox = $('.res-sum'), sumMain = $('#sum-main'), sumSub = $('#sum-sub');
+  const dia = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const noites = () => { const a = $('#f-in').value, b = $('#f-out').value; return a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) : 0; };
+  const resumo = () => {
+    const n = noites(), g = +$('#f-guests').value, room = $('#f-room').value;
+    let main, sub;
+    if (n > 0) {
+      main = `${n} ${n > 1 ? 'noites' : 'noite'} · ${g} ${g > 1 ? 'hóspedes' : 'hóspede'}`;
+      sub = `${dia.format(Date.parse($('#f-in').value)).replace('.', '')} a ${dia.format(Date.parse($('#f-out').value)).replace('.', '')} · ${room || 'acomodação a combinar'}`;
+    } else {
+      main = 'Escolha as datas';
+      sub = room ? `${room} · ${g} ${g > 1 ? 'hóspedes' : 'hóspede'}` : 'Chegada e saída para ver o resumo';
+    }
+    if (main === sumMain.textContent && sub === sumSub.textContent) return;
+    sumMain.textContent = main; sumSub.textContent = sub;
+    sumBox.classList.remove('pop'); void sumBox.offsetWidth; sumBox.classList.add('pop');
+  };
+  ['#f-in', '#f-out', '#f-guests', '#f-room'].forEach(s => { $(s).addEventListener('change', resumo); $(s).addEventListener('input', resumo); });
   const ok = $('#form-ok');
   const checks = [
     ['#f-name', v => v.trim().length > 2, 'Informe seu nome.'],
@@ -339,6 +358,7 @@
       `Chegada: ${br($('#f-in').value)}`,
       `Saída: ${br($('#f-out').value)}`,
       `Hóspedes: ${pick('#f-guests')}`,
+      `Noites: ${noites()}`,
       pick('#f-msg') ? `\nPedido especial: ${pick('#f-msg')}` : null
     ].filter(l => l !== null);
     const href = `mailto:${HOTEL_MAIL}?subject=${encodeURIComponent(`Pedido de reserva: ${br($('#f-in').value)} a ${br($('#f-out').value)}`)}&body=${encodeURIComponent(linhas.join('\n'))}`;

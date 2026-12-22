@@ -398,6 +398,37 @@ html:not(.js) .hero-curtain { display: none; }
 .form-ok-alt a { color: var(--bordo); }
 .contact strong { font-weight: 400; font-size: 15px; line-height: 1.5; color: rgba(242, 233, 218, .85); }
 
+/* Como funciona */
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; position: relative; max-width: 46ch; }
+.steps li { position: relative; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 21.5px; top: 58px; bottom: -14px; width: 1px; background: rgba(242, 233, 218, .25); transform-origin: top; transition: transform .9s var(--ease) .6s; }
+.steps li:nth-child(2)::after { transition-delay: .85s; }
+.js .steps:not(.in) li::after { transform: scaleY(0); }
+.steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; padding: 14px 0; align-items: start; }
+.steps b {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1;
+  font: 400 15px var(--serif); color: var(--creme); background: var(--preto); border: 1px solid rgba(242, 233, 218, .4);
+  transition: background-color .5s var(--ease), border-color .5s var(--ease);
+}
+.steps li:hover b { background: var(--bordo); border-color: var(--bordo); }
+.steps strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--branco); margin-top: 8px; }
+.steps span { display: block; font-size: 15px; color: rgba(242, 233, 218, .7); margin-top: 4px; }
+.steps li { transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .steps:not(.in) li { opacity: 0; transform: translateY(14px); }
+.steps li:nth-child(2) { transition-delay: .25s; }
+.steps li:nth-child(3) { transition-delay: .5s; }
+.res-mail { margin-top: 28px; font-size: 15px; color: rgba(242, 233, 218, .7); }
+.res-mail a { color: var(--creme); text-decoration-color: rgba(242, 233, 218, .4); text-underline-offset: 4px; transition: color .3s; }
+.res-mail a:hover { color: #e2b6bc; }
+
+/* Resumo ao vivo da estadia */
+.res-sum { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 18px; align-items: baseline; padding: 0 0 20px; border-bottom: 1px solid rgba(123, 30, 46, .2); }
+.res-sum span { grid-row: 1 / 3; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--bordo); }
+.res-sum strong { font: 400 clamp(22px, 2.2vw, 28px)/1.2 var(--serif); color: var(--vinho); }
+.res-sum em { font-style: normal; font-size: 14px; color: var(--suave); }
+.res-sum.pop strong, .res-sum.pop em { animation: sumpop .6s var(--ease); }
+@keyframes sumpop { from { opacity: 0; transform: translateY(6px); } }
+
 .res-form { background: var(--creme); color: var(--tinta); padding: clamp(24px, 4vw, 52px); display: grid; gap: 22px; position: relative; }
 .row2, .row3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -490,6 +521,8 @@ html:not(.js) .hero-curtain { display: none; }
   .hero-sub { font-size: 16px; }
   .hero-seal { width: 108px; height: 108px; top: -132px; bottom: auto; }
   .hero-seal::before { inset: 22px; }
+  .res-sum { grid-template-columns: minmax(0, 1fr); }
+  .res-sum span { grid-row: auto; margin-bottom: 4px; }
   .hero-seal span { font-size: 22px; }
   .book { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); transform: translateY(30%); }
   .book-f { padding: 12px 16px; border-bottom: 1px solid var(--creme-2); }
@@ -522,5 +555,6 @@ html:not(.js) .hero-curtain { display: none; }
   .book { opacity: 1 !important; }
   .hero-img img { transform: none; }
   .hero-curtain { display: none; }
+  .js .steps li, .js .steps li::after { opacity: 1 !important; transform: none !important; }
   .hero-seal svg { animation: none !important; }
 }
