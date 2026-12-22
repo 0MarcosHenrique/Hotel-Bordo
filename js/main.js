@@ -10,7 +10,7 @@
   const rooms = [
     { name: 'Quarto Clássico', art: 'do', img: 'img/quarto-classico.jpg', alt: 'Quarto com cama de casal, cabeceira estofada e janela ampla', size: '24 m²', bed: 'Cama queen', view: 'Vista para a rua', price: '890',
       desc: 'Compacto e silencioso, com janelas antirruído voltadas para as árvores da rua. Ideal para quem vem a trabalho.' },
-    { name: 'Quarto Superior', art: 'do', img: 'img/quarto-superior.jpg', alt: 'Quarto com cama king, abajures e cortinas em tons neutros', size: '32 m²', bed: 'Cama king', view: 'Varanda francesa', price: '1.180',
+    { name: 'Quarto Superior', art: 'do', img: 'img/quarto-superior.jpg', alt: 'Quarto com cama king e portas abertas para uma varanda francesa', size: '32 m²', bed: 'Cama king', view: 'Varanda francesa', price: '1.180',
       desc: 'Mais espaço, mesa de trabalho em madeira maciça e banheiro com ducha de chuva e amenidades autorais.' },
     { name: 'Suíte Jardim', art: 'da', img: 'img/suite-jardim.jpg', alt: 'Suíte com cama king, madeira escura e portas abertas para o jardim', size: '48 m²', bed: 'Cama king', view: 'Jardim interno', price: '1.790', tag: 'Suíte',
       desc: 'Sala de estar separada, banheira e portas que se abrem para o jardim interno do edifício. O lugar mais quieto do hotel.' }
@@ -21,9 +21,9 @@
       text: 'Cozinha brasileira contemporânea feita com ingredientes de pequenos produtores do interior paulista. O café da manhã é servido à mesa, sem bufê e sem pressa.' },
     { title: 'O Balcão', when: 'Todos os dias, das 18h à 1h', img: 'img/bar.jpg', alt: 'Bar com balcão de madeira, garrafas iluminadas e banquetas',
       text: 'Coquetelaria clássica, uma carta curta de vinhos naturais e discos de vinil escolhidos pela casa. Aberto também para quem não está hospedado.' },
-    { title: 'Spa e bem-estar', when: 'Com hora marcada, das 9h às 21h', img: 'img/spa.jpg', alt: 'Massagem com óleos em sala de tratamento',
+    { title: 'Spa e bem-estar', when: 'Com hora marcada, das 9h às 21h', img: 'img/spa.jpg', alt: 'Sala de tratamento com maca, velas e luz natural',
       text: 'Duas salas de tratamento, sauna seca e um cardápio enxuto de massagens. Para depois de um dia inteiro andando pela cidade.' },
-    { title: 'Piscina no pátio', when: 'Das 7h às 22h', img: 'img/piscina.jpg', alt: 'Piscina iluminada ao anoitecer',
+    { title: 'Piscina no pátio', when: 'Das 7h às 22h', img: 'img/piscina.jpg', alt: 'Piscina no pátio cercada de árvores, ao fim da tarde',
       text: 'Piscina aquecida no pátio interno, cercada de plantas e iluminada à noite. O melhor lugar do hotel para terminar o dia.' }
   ];
 
